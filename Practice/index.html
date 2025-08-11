@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Practice</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles/reset.css" />
+  <link rel="stylesheet" href="styles/header.css" />
+  <link rel="stylesheet" href="styles/home.css" />
+  <link rel="stylesheet" href="styles/about.css" />
+  <link rel="stylesheet" href="styles/pricing.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+  <link rel="stylesheet" href="styles/contact.css" />
+  <link rel="stylesheet" href="styles/highlight.css" />
+</head>
+<body>
+
+  <div class="header" role="banner">
+    <div class="logo-container">
+      <h1>Sol Tutors</h1>
+    </div>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="#home" aria-describedby="home-desc">Home</a></li>
+        <li><a href="#about" aria-describedby="about-desc">About</a></li>
+        <li><a href="#pricing" aria-describedby="pricing-desc">Pricing</a></li>
+        <li><a href="#contact" aria-describedby="pricing-desc">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="home" id="home">
+    <div class="main-info">
+      <h1>Struggling?</h1>
+      <p id="intro">
+        We get it — some subjects just don't click, no matter how many times you reread the material or sit through class.
+        Whether you're stuck on <span class="highlight">math problems</span>, lost in science, or just trying to keep up with everything at once, it can feel overwhelming.
+      </p>
+      <p>
+        That's where we come in. <span class="highlight"> Sol Tutors</span> gives you one-on-one support that actually makes sense.
+        No confusing explanations, no pressure — just real help from someone who knows how to break things down and help you get it.
+        We're here to make school easier, not harder.
+      </p>
+    </div>
+    <img src="tutor.png" alt="Tutor Image" />
+  </section>
+
+  <section class="about" id="about">
+    <h1>Meet Your Tutor!</h1>
+    <div class="textbox">
+      <p>Hey! I'm Sol — a passionate and patient tutor who's here to help students actually understand what they're learning, not just memorize it for the test. Through <span class="flip-container"><span class="flip">Sol Tutors</span></span>, I work to make learning clear, simple, and even a little fun.</p>
+      <p>As a student myself, I know exactly how confusing school can get. That's why I've spent the last few years helping classmates and younger students tackle tough subjects in a way that finally clicks.</p>
+      <p>I offer tutoring in math, science, English, and more — whether you're in elementary school or middle school, I've got you.</p>
+      <p>No boring lectures. I explain things in a simple, friendly way and adapt to how you learn best. I believe everyone learns differently — and that's totally okay.</p>
+      <p>Fun fact: This website was coded entirely by me! And if you're interested, I can even show you how to build one yourself.</p>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <h1>Services & Fees</h1>
+    
+    <div class="content-container">
+      <div class="offer">
+        <h2>What we offer</h2>
+        <ol>
+          <li>Personalized one-on-one tutoring tailored to your unique learning style</li>
+          <li>Help with core subjects: math, science, English, and more</li>
+          <li>Homework assistance and test prep to boost your confidence</li>
+          <li>Flexible scheduling to fit your busy life</li>
+          <li>Fun, patient teaching that makes learning easier and less stressful</li>
+          <li>Progress tracking so you can see your improvement</li>
+        </ol>
+      </div>
+      
+      <div class="pricing-section">
+        <div class="pricing-card">
+          <h3>PRICE</h3>
+          <div class="price">PRICE</div>
+          <p>PRICE</p>
+        </div>
+        
+        <div class="pricing-card">
+          <h3>PRICE</h3>
+          <div class="price">PRICE</div>
+          <p>PRICE</p>
+        </div>
+        
+        <div class="pricing-card">
+          <h3>PRICE</h3>
+          <div class="price">PRICE</div>
+          <p>PRICE</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="contact-content">
+      <h1 id="contact-heading">Ready to Get Started?</h1>
+      <div class="contact-info">
+        <div class="contact-item">
+          <h3>My Email</h3>
+          <p><a href="input">@EMAIL</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.location.hash) {
+        window.history.replaceState(null, null, window.location.pathname);
+        window.scrollTo(0, 0);
+      }
+
+      const navLinks = document.querySelectorAll('a[href^="#"]');
+      navLinks.forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const targetSection = document.querySelector(targetId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+
+      const sections = document.querySelectorAll('section:not(.home)');
+      sections.forEach(function(section) {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(30px)';
+        section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        observer.observe(section);
+      });
+
+      const homeSection = document.querySelector('.home');
+      if (homeSection) {
+        homeSection.style.opacity = '1';
+        homeSection.style.transform = 'translateY(0)';
+      }
+
+      const highlights = document.querySelectorAll('.highlight');
+      highlights.forEach(function(el, index) {
+        setTimeout(function() {
+          el.classList.add('active');
+          setTimeout(function() {
+            el.classList.remove('active');
+          }, 3000);
+        }, 200 + index * 250);
+      });
+    });
+  </script>
+
+</body>
+</html>

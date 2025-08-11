@@ -1,0 +1,19 @@
+.highlight {
+  display: inline-block;                
+  padding: 0 .2em;                      
+  border-radius: 2px;                   
+  background: linear-gradient(
+    90deg,
+    #fbb323 50%,
+    rgba(255,234,97,0) 50%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;          
+  background-repeat: no-repeat;
+  transition: background-position 0.6s cubic-bezier(.2,.8,.2,1);
+}
+
+
+.highlight.active {
+  background-position: 0 0;
+}
